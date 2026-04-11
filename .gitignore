@@ -1,0 +1,27 @@
+# Environment
+.env
+
+# WordPress core (managed by Docker)
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/plugins/*
+!wp-content/plugins/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# Docker volumes
+db_data/
+wp_data/
+
+# Logs
+*.log

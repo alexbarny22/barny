@@ -1,0 +1,400 @@
+/*
+ Theme Name:   Barny Store
+ Theme URI:    https://github.com/barny-store
+ Description:  A modern WooCommerce child theme based on Storefront with custom styling for the Barny Store.
+ Author:       Barny Team
+ Author URI:   https://github.com/barny-store
+ Template:     storefront
+ Version:      1.0.0
+ License:      GNU General Public License v2 or later
+ License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+ Text Domain:  barny-store
+ Requires at least: 6.0
+ Tested up to: 6.5
+ Requires PHP: 8.0
+*/
+
+/* ============================================
+   CSS Custom Properties
+   ============================================ */
+:root {
+  --barny-primary: #2c3e50;
+  --barny-secondary: #e74c3c;
+  --barny-accent: #3498db;
+  --barny-bg: #f8f9fa;
+  --barny-text: #2c3e50;
+  --barny-text-light: #7f8c8d;
+  --barny-border: #dee2e6;
+  --barny-white: #ffffff;
+  --barny-success: #27ae60;
+  --barny-warning: #f39c12;
+  --barny-radius: 8px;
+  --barny-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --barny-shadow-hover: 0 4px 16px rgba(0, 0, 0, 0.12);
+  --barny-transition: all 0.3s ease;
+}
+
+/* ============================================
+   Global
+   ============================================ */
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--barny-text);
+  background-color: var(--barny-bg);
+}
+
+a {
+  color: var(--barny-accent);
+  transition: var(--barny-transition);
+}
+
+a:hover {
+  color: var(--barny-secondary);
+}
+
+/* ============================================
+   Header
+   ============================================ */
+.site-header {
+  background-color: var(--barny-white);
+  box-shadow: var(--barny-shadow);
+  border-bottom: 3px solid var(--barny-secondary);
+}
+
+.site-header .site-title a {
+  color: var(--barny-primary);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.main-navigation ul li a {
+  color: var(--barny-text);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  padding: 10px 15px;
+  transition: var(--barny-transition);
+}
+
+.main-navigation ul li a:hover {
+  color: var(--barny-secondary);
+}
+
+/* ============================================
+   Hero / Homepage
+   ============================================ */
+.storefront-hero {
+  background: linear-gradient(135deg, var(--barny-primary) 0%, var(--barny-accent) 100%);
+  padding: 80px 0;
+  text-align: center;
+  color: var(--barny-white);
+}
+
+/* ============================================
+   WooCommerce Products Grid
+   ============================================ */
+ul.products li.product {
+  background: var(--barny-white);
+  border-radius: var(--barny-radius);
+  box-shadow: var(--barny-shadow);
+  transition: var(--barny-transition);
+  overflow: hidden;
+  padding: 0 !important;
+  margin-bottom: 2em;
+}
+
+ul.products li.product:hover {
+  box-shadow: var(--barny-shadow-hover);
+  transform: translateY(-4px);
+}
+
+ul.products li.product a img {
+  border-radius: var(--barny-radius) var(--barny-radius) 0 0;
+  margin-bottom: 0;
+  transition: var(--barny-transition);
+}
+
+ul.products li.product:hover a img {
+  opacity: 0.92;
+}
+
+ul.products li.product .woocommerce-loop-product__title,
+ul.products li.product h2 {
+  padding: 12px 16px 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--barny-text);
+}
+
+ul.products li.product .price {
+  padding: 0 16px;
+  color: var(--barny-secondary);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+ul.products li.product .price del {
+  color: var(--barny-text-light);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+
+ul.products li.product .price ins {
+  text-decoration: none;
+  color: var(--barny-secondary);
+}
+
+ul.products li.product .star-rating {
+  margin: 8px 16px;
+}
+
+ul.products li.product .button,
+ul.products li.product a.add_to_cart_button {
+  margin: 12px 16px 16px;
+  background-color: var(--barny-primary);
+  color: var(--barny-white);
+  border: none;
+  border-radius: var(--barny-radius);
+  padding: 10px 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  transition: var(--barny-transition);
+}
+
+ul.products li.product .button:hover,
+ul.products li.product a.add_to_cart_button:hover {
+  background-color: var(--barny-secondary);
+}
+
+/* ============================================
+   Sale Badge
+   ============================================ */
+.woocommerce span.onsale,
+ul.products li.product .onsale {
+  background-color: var(--barny-secondary);
+  color: var(--barny-white);
+  border-radius: var(--barny-radius);
+  padding: 4px 12px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   Single Product
+   ============================================ */
+.single-product div.product .summary {
+  padding: 20px 0;
+}
+
+.single-product div.product .product_title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--barny-primary);
+}
+
+.single-product div.product p.price {
+  color: var(--barny-secondary);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.single-product div.product .single_add_to_cart_button {
+  background-color: var(--barny-secondary);
+  border: none;
+  border-radius: var(--barny-radius);
+  padding: 14px 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 1rem;
+  transition: var(--barny-transition);
+}
+
+.single-product div.product .single_add_to_cart_button:hover {
+  background-color: var(--barny-primary);
+  transform: scale(1.02);
+}
+
+.woocommerce-product-gallery__image img {
+  border-radius: var(--barny-radius);
+}
+
+/* ============================================
+   Cart & Checkout
+   ============================================ */
+.woocommerce table.shop_table {
+  border-radius: var(--barny-radius);
+  overflow: hidden;
+  border: 1px solid var(--barny-border);
+}
+
+.woocommerce table.shop_table th {
+  background-color: var(--barny-primary);
+  color: var(--barny-white);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}
+
+.woocommerce .cart-collaterals .cart_totals {
+  background: var(--barny-white);
+  border-radius: var(--barny-radius);
+  padding: 20px;
+  box-shadow: var(--barny-shadow);
+}
+
+.woocommerce a.checkout-button,
+.woocommerce button.checkout-button {
+  background-color: var(--barny-success) !important;
+  border-radius: var(--barny-radius) !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ============================================
+   Widgets & Sidebar
+   ============================================ */
+.widget {
+  background: var(--barny-white);
+  border-radius: var(--barny-radius);
+  padding: 20px;
+  box-shadow: var(--barny-shadow);
+  margin-bottom: 1.5em;
+}
+
+.widget-title,
+.widget h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid var(--barny-secondary);
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+  color: var(--barny-primary);
+}
+
+/* ============================================
+   Footer
+   ============================================ */
+.site-footer {
+  background-color: var(--barny-primary);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 40px 0 20px;
+}
+
+.site-footer a {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.site-footer a:hover {
+  color: var(--barny-secondary);
+}
+
+.site-info {
+  text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ============================================
+   Buttons Global
+   ============================================ */
+button,
+input[type="button"],
+input[type="submit"],
+.button,
+.woocommerce a.button,
+.woocommerce button.button {
+  border-radius: var(--barny-radius);
+  transition: var(--barny-transition);
+}
+
+.woocommerce a.button.alt,
+.woocommerce button.button.alt {
+  background-color: var(--barny-secondary);
+  border: none;
+}
+
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover {
+  background-color: var(--barny-primary);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 768px) {
+  ul.products li.product .woocommerce-loop-product__title,
+  ul.products li.product h2 {
+    font-size: 0.9rem;
+    padding: 10px 12px 4px;
+  }
+
+  ul.products li.product .price {
+    padding: 0 12px;
+    font-size: 1rem;
+  }
+
+  ul.products li.product .button {
+    margin: 10px 12px 12px;
+    padding: 8px 16px;
+    font-size: 0.75rem;
+  }
+
+  .single-product div.product .product_title {
+    font-size: 1.5rem;
+  }
+}
+
+/* ============================================
+   Breadcrumbs
+   ============================================ */
+.woocommerce-breadcrumb {
+  background: var(--barny-white);
+  padding: 12px 20px;
+  border-radius: var(--barny-radius);
+  margin-bottom: 2em;
+  font-size: 0.85rem;
+  box-shadow: var(--barny-shadow);
+}
+
+/* ============================================
+   Pagination
+   ============================================ */
+.woocommerce nav.woocommerce-pagination ul li a,
+.woocommerce nav.woocommerce-pagination ul li span {
+  border-radius: var(--barny-radius);
+  margin: 0 2px;
+  transition: var(--barny-transition);
+}
+
+.woocommerce nav.woocommerce-pagination ul li span.current {
+  background-color: var(--barny-secondary);
+}
+
+/* ============================================
+   Notices
+   ============================================ */
+.woocommerce-message {
+  border-top-color: var(--barny-success);
+  background: var(--barny-white);
+  border-radius: var(--barny-radius);
+}
+
+.woocommerce-error {
+  border-top-color: var(--barny-secondary);
+  border-radius: var(--barny-radius);
+}
+
+.woocommerce-info {
+  border-top-color: var(--barny-accent);
+  border-radius: var(--barny-radius);
+}
