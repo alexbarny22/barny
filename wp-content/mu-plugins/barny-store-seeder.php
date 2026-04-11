@@ -461,8 +461,246 @@ HTML;
 				wp_set_object_terms( $product->get_id(), $product_data['tags'], 'product_tag' );
 			}
 
+			self::ensure_product_image(
+				$product->get_id(),
+				$product_data['slug'],
+				$product_data['name'],
+				$product_data['categories'][0] ?? 'decor'
+			);
+
 			update_post_meta( $product->get_id(), '_barny_seed_signature', md5( wp_json_encode( $product_data ) ) );
 		}
+	}
+
+	private static function ensure_product_image( int $product_id, string $slug, string $product_name, string $category_slug ): void {
+		$upload_dir = wp_get_upload_dir();
+
+		if ( ! empty( $upload_dir['error'] ) ) {
+			return;
+		}
+
+		$relative_path = 'barny-demo/' . $slug . '.svg';
+		$file_path     = trailingslashit( $upload_dir['basedir'] ) . $relative_path;
+		$directory     = dirname( $file_path );
+		$svg           = self::build_product_svg( $product_name, $category_slug );
+
+		if ( ! file_exists( $directory ) && ! wp_mkdir_p( $directory ) ) {
+			return;
+		}
+
+		$current_hash = file_exists( $file_path ) ? md5_file( $file_path ) : '';
+		$target_hash  = md5( $svg );
+
+		if ( $current_hash !== $target_hash ) {
+			$result = file_put_contents( $file_path, $svg );
+
+			if ( false === $result ) {
+				return;
+			}
+		}
+
+		$attachment_id = self::get_demo_attachment_id( $slug );
+
+		if ( ! $attachment_id ) {
+			$attachment_id = wp_insert_attachment(
+				array(
+					'post_mime_type' => 'image/svg+xml',
+					'post_title'     => $product_name,
+					'post_status'    => 'inherit',
+					'post_parent'    => $product_id,
+					'guid'           => trailingslashit( $upload_dir['baseurl'] ) . $relative_path,
+				),
+				$file_path,
+				$product_id,
+				true
+			);
+
+			if ( is_wp_error( $attachment_id ) ) {
+				return;
+			}
+
+			update_post_meta( $attachment_id, '_barny_demo_asset', $slug );
+		} else {
+			wp_update_post(
+				array(
+					'ID'          => $attachment_id,
+					'post_parent' => $product_id,
+					'post_title'  => $product_name,
+				)
+			);
+		}
+
+		update_attached_file( $attachment_id, $file_path );
+		update_post_meta( $attachment_id, '_wp_attachment_image_alt', $product_name );
+		wp_update_attachment_metadata(
+			$attachment_id,
+			array(
+				'width'  => 1200,
+				'height' => 1200,
+				'file'   => $relative_path,
+				'sizes'  => array(),
+			)
+		);
+		set_post_thumbnail( $product_id, $attachment_id );
+	}
+
+	private static function get_demo_attachment_id( string $slug ): int {
+		$attachments = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+				'meta_key'       => '_barny_demo_asset',
+				'meta_value'     => $slug,
+			)
+		);
+
+		return ! empty( $attachments[0] ) ? (int) $attachments[0] : 0;
+	}
+
+	private static function build_product_svg( string $product_name, string $category_slug ): string {
+		$palette       = self::product_palette( $category_slug );
+		$category_name = self::category_label( $category_slug );
+		$title_lines   = self::split_svg_title( $product_name );
+		$title_y       = 860;
+		$title_svg     = '';
+
+		foreach ( $title_lines as $index => $line ) {
+			$title_svg .= sprintf(
+				'<text x="104" y="%1$d" fill="%2$s" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="74" font-weight="700" letter-spacing="-0.03em">%3$s</text>',
+				$title_y + ( $index * 86 ),
+				esc_attr( $palette['ink'] ),
+				self::svg_escape( $line )
+			);
+		}
+
+		return sprintf(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200" fill="none">
+				<defs>
+					<linearGradient id="barny-bg" x1="0" y1="0" x2="1200" y2="1200" gradientUnits="userSpaceOnUse">
+						<stop stop-color="%1$s"/>
+						<stop offset="1" stop-color="%2$s"/>
+					</linearGradient>
+				</defs>
+				<rect width="1200" height="1200" rx="72" fill="url(#barny-bg)"/>
+				<circle cx="980" cy="232" r="178" fill="%3$s" fill-opacity="0.9"/>
+				<circle cx="984" cy="236" r="124" fill="%4$s" fill-opacity="0.85"/>
+				<rect x="104" y="110" width="202" height="44" rx="22" fill="%5$s" fill-opacity="0.18"/>
+				<text x="126" y="139" fill="%5$s" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="0.12em">BARNY STORE</text>
+				<path d="M104 720C204 580 356 470 540 438C689 412 814 438 932 506" stroke="%5$s" stroke-opacity="0.18" stroke-width="28" stroke-linecap="round"/>
+				<path d="M104 776C228 656 402 590 594 598C734 604 858 650 968 726" stroke="%5$s" stroke-opacity="0.12" stroke-width="20" stroke-linecap="round"/>
+				<text x="104" y="244" fill="%6$s" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="0.16em">%7$s</text>
+				<text x="104" y="312" fill="%5$s" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="110" font-weight="700" letter-spacing="-0.05em">Demo product</text>
+				<text x="104" y="374" fill="%6$s" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="32" font-weight="500">Готовая карточка товара для демо-магазина</text>
+				%s
+			</svg>',
+			esc_attr( $palette['background_start'] ),
+			esc_attr( $palette['background_end'] ),
+			esc_attr( $palette['shape_one'] ),
+			esc_attr( $palette['shape_two'] ),
+			esc_attr( $palette['ink'] ),
+			esc_attr( $palette['muted'] ),
+			self::svg_escape( mb_strtoupper( $category_name ) ),
+			$title_svg
+		);
+	}
+
+	private static function split_svg_title( string $title ): array {
+		$words         = preg_split( '/\s+/', trim( wp_strip_all_tags( $title ) ) ) ?: array();
+		$lines         = array();
+		$current_line  = '';
+		$max_line_size = 18;
+
+		foreach ( $words as $word ) {
+			$candidate = trim( $current_line . ' ' . $word );
+
+			if ( '' !== $current_line && mb_strlen( $candidate ) > $max_line_size ) {
+				$lines[]      = $current_line;
+				$current_line = $word;
+				continue;
+			}
+
+			$current_line = $candidate;
+		}
+
+		if ( '' !== $current_line ) {
+			$lines[] = $current_line;
+		}
+
+		return array_slice( $lines ?: array( $title ), 0, 2 );
+	}
+
+	private static function category_label( string $category_slug ): string {
+		$labels = array(
+			'living-room' => 'Гостиная',
+			'lighting'    => 'Освещение',
+			'decor'       => 'Декор',
+			'textiles'    => 'Текстиль',
+			'dining'      => 'Столовая',
+			'bedroom'     => 'Спальня',
+		);
+
+		return $labels[ $category_slug ] ?? 'Barny Collection';
+	}
+
+	private static function product_palette( string $category_slug ): array {
+		$palettes = array(
+			'living-room' => array(
+				'background_start' => '#f4e7d8',
+				'background_end'   => '#ead5c0',
+				'shape_one'        => '#d49d6d',
+				'shape_two'        => '#fff5eb',
+				'ink'              => '#3a2416',
+				'muted'            => '#845f44',
+			),
+			'lighting'    => array(
+				'background_start' => '#efe8d6',
+				'background_end'   => '#dfd0aa',
+				'shape_one'        => '#c79f43',
+				'shape_two'        => '#fff7d7',
+				'ink'              => '#342817',
+				'muted'            => '#7c6540',
+			),
+			'decor'       => array(
+				'background_start' => '#ece5df',
+				'background_end'   => '#d8c4b8',
+				'shape_one'        => '#bf8d76',
+				'shape_two'        => '#fbf2ec',
+				'ink'              => '#31221b',
+				'muted'            => '#77584a',
+			),
+			'textiles'    => array(
+				'background_start' => '#eee4df',
+				'background_end'   => '#d9cac9',
+				'shape_one'        => '#bb8f98',
+				'shape_two'        => '#fff6f7',
+				'ink'              => '#35242b',
+				'muted'            => '#7d5f68',
+			),
+			'dining'      => array(
+				'background_start' => '#ebe2d3',
+				'background_end'   => '#d8c0a1',
+				'shape_one'        => '#b88752',
+				'shape_two'        => '#fff0db',
+				'ink'              => '#342313',
+				'muted'            => '#806143',
+			),
+			'bedroom'     => array(
+				'background_start' => '#e7e3de',
+				'background_end'   => '#cfc8bc',
+				'shape_one'        => '#9f8f7f',
+				'shape_two'        => '#f9f5ef',
+				'ink'              => '#29231d',
+				'muted'            => '#696154',
+			),
+		);
+
+		return $palettes[ $category_slug ] ?? $palettes['decor'];
+	}
+
+	private static function svg_escape( string $value ): string {
+		return htmlspecialchars( wp_strip_all_tags( $value ), ENT_QUOTES | ENT_XML1, 'UTF-8' );
 	}
 
 	private static function upsert_page( array $page_data ): int {
