@@ -1,0 +1,20 @@
+<svg width="900" height="1100" viewBox="0 0 900 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="1100" rx="56" fill="#F3EBE0"/>
+  <rect x="76" y="76" width="748" height="948" rx="44" fill="url(#paint0_linear_1_2)"/>
+  <rect x="150" y="190" width="600" height="320" rx="34" fill="#E8D8C6"/>
+  <rect x="214" y="254" width="472" height="192" rx="24" fill="#FFF8EF"/>
+  <rect x="170" y="586" width="560" height="34" rx="17" fill="#FFF8EF" fill-opacity="0.82"/>
+  <rect x="170" y="650" width="420" height="34" rx="17" fill="#FFF8EF" fill-opacity="0.82"/>
+  <rect x="170" y="714" width="320" height="34" rx="17" fill="#FFF8EF" fill-opacity="0.68"/>
+  <rect x="170" y="820" width="238" height="72" rx="36" fill="#231F1A" fill-opacity="0.08"/>
+  <path d="M321 302C321 268.863 347.863 242 381 242H519C552.137 242 579 268.863 579 302V398H321V302Z" fill="#C58B66"/>
+  <path d="M309 420H591V460C591 480.987 573.987 498 553 498H347C326.013 498 309 480.987 309 460V420Z" fill="#B96E42"/>
+  <text x="170" y="868" fill="#231F1A" font-family="Inter, Arial, sans-serif" font-size="44" font-weight="700">BARNY STORE</text>
+  <text x="170" y="926" fill="#6D6458" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="500">demo product placeholder</text>
+  <defs>
+    <linearGradient id="paint0_linear_1_2" x1="824" y1="100" x2="154" y2="1014" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C98C65"/>
+      <stop offset="1" stop-color="#8F4F2B"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,7 @@
+.env
+wp-content/plugins/*
+!wp-content/plugins/.gitkeep
+wp-content/uploads/*
+!wp-content/uploads/.gitkeep
+wp-content/cache/
+wp-content/upgrade/
