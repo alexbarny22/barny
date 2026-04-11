@@ -1,0 +1,19 @@
+# Environment
+.env
+
+# WordPress uploads (generated at runtime)
+wp-content/uploads/*
+!wp-content/uploads/.gitkeep
+
+# Docker volumes
+db_data/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
